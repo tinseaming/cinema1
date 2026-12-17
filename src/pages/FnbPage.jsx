@@ -70,9 +70,9 @@ export default function FnbPage() {
   const displayed = fnbItems.filter((i) => activeCat === 'All' || i.category === activeCat)
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 ${cartItems.length > 0 ? 'pb-28 lg:pb-10' : ''}`}>
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101015] p-8 sm:p-10">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101015] p-5 sm:p-10">
         <img
           src="/images/fnb-combo.jpg"
           alt="Cinema F&B"
@@ -290,6 +290,27 @@ export default function FnbPage() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Sticky Express F&B Tray Bar */}
+      {cartItems.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-[#0B0B10]/95 px-4 py-3 shadow-[0_-12px_36px_rgba(0,0,0,0.85)] backdrop-blur-xl lg:hidden">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                {cartItems.reduce((s, i) => s + i.qty, 0)} item(s) • {branch?.name}
+              </p>
+              <p className="font-mono text-lg font-black text-emerald-400">${total.toFixed(2)}</p>
+            </div>
+            <button
+              onClick={handleCheckoutFnb}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#E50914] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg cursor-pointer"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              Pre-Order Now
+            </button>
+          </div>
+        </div>
+      )}
 
       <TicketPassModal ticket={createdOrder} onClose={() => setCreatedOrder(null)} />
     </div>

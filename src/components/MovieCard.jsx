@@ -23,13 +23,13 @@ export default function MovieCard({ movie }) {
         </Link>
 
         {/* Top Left Rating + Score */}
-        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
+        <div className="pointer-events-none absolute left-2 top-2 flex items-center gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
           <span
-            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider backdrop-blur-md ${ratingInfo.color}`}
+            className={`rounded-md border px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider backdrop-blur-md sm:px-2 sm:text-[10px] ${ratingInfo.color}`}
           >
             {movie.rating}
           </span>
-          <span className="flex items-center gap-1 rounded-md border border-white/15 bg-black/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300 backdrop-blur-md">
+          <span className="flex items-center gap-0.5 rounded-md border border-white/15 bg-black/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-amber-300 backdrop-blur-md sm:gap-1 sm:px-2 sm:text-[10px]">
             <Star className="h-2.5 w-2.5 fill-amber-300 text-amber-300" />
             {movie.score}
           </span>
@@ -43,19 +43,19 @@ export default function MovieCard({ movie }) {
         )}
 
         {/* Format Strip */}
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap gap-1 transition-all duration-300 group-hover:opacity-0">
+        <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex flex-wrap gap-1 transition-all duration-300 sm:bottom-3 sm:left-3 sm:right-3 sm:group-hover:opacity-0">
           {movie.formats.slice(0, 3).map((fmt) => (
             <span
               key={fmt}
-              className="rounded-md border border-white/12 bg-black/65 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur-md"
+              className="rounded-md border border-white/12 bg-black/65 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur-md sm:px-2 sm:text-[9px]"
             >
               {fmt}
             </span>
           ))}
         </div>
 
-        {/* Hover Action Overlay */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 opacity-0 translate-y-2 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        {/* Hover Action Overlay (Desktop) */}
+        <div className="absolute inset-x-3 bottom-3 hidden items-center gap-2 opacity-0 translate-y-2 transition-all duration-300 sm:flex group-hover:translate-y-0 group-hover:opacity-100">
           <Link
             to={`/movie/${movie.id}`}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#E50914] py-2.5 text-xs font-bold text-white shadow-[0_8px_22px_rgba(229,9,20,0.45)] transition hover:bg-[#ff1e29]"
@@ -78,21 +78,21 @@ export default function MovieCard({ movie }) {
       </div>
 
       {/* Card Footer Meta */}
-      <div className="mt-3 px-0.5">
-        <div className="flex items-center justify-between text-[11px] text-zinc-400">
-          <span className="font-mono-num">{movie.releaseDate}</span>
-          <span className="flex items-center gap-1 text-zinc-400">
-            <Clock className="h-3 w-3 text-zinc-500" />
+      <div className="mt-2.5 px-0.5 sm:mt-3">
+        <div className="flex items-center justify-between gap-1 text-[10px] text-zinc-400 sm:text-[11px]">
+          <span className="truncate font-mono-num">{movie.releaseDate}</span>
+          <span className="flex shrink-0 items-center gap-0.5 text-zinc-400 sm:gap-1">
+            <Clock className="h-2.5 w-2.5 text-zinc-500 sm:h-3 sm:w-3" />
             {movie.duration}
           </span>
         </div>
         <Link
           to={`/movie/${movie.id}`}
-          className="mt-1 block truncate font-display text-base font-bold text-white transition group-hover:text-[#ff3b45]"
+          className="mt-1 block truncate font-display text-sm font-bold text-white transition group-hover:text-[#ff3b45] sm:text-base"
         >
           {movie.title}
         </Link>
-        <p className="mt-0.5 truncate text-xs text-zinc-500">{movie.genres.join(' • ')}</p>
+        <p className="mt-0.5 truncate text-[11px] text-zinc-500 sm:text-xs">{movie.genres.join(' • ')}</p>
       </div>
     </div>
   )

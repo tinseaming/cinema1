@@ -44,7 +44,7 @@ export default function TicketPassModal({ ticket, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#121218] shadow-[0_32px_90px_rgba(0,0,0,0.95)] animate-fade-up"
+        className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/15 bg-[#121218] shadow-[0_32px_90px_rgba(0,0,0,0.95)] animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Banner */}
@@ -156,7 +156,7 @@ export default function TicketPassModal({ ticket, onClose }) {
         </div>
 
         {/* QR Footer */}
-        <div className="flex items-center justify-between gap-4 px-6 py-5">
+        <div className="flex flex-col-reverse items-center justify-between gap-4 px-5 py-5 text-center sm:flex-row sm:px-6 sm:text-left">
           <div>
             <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Booking Code</p>
             <p className="mt-1 font-mono text-lg font-bold tracking-wider text-white">

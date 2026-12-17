@@ -26,10 +26,10 @@ import { generateSecureCode } from '../utils/security'
 import TicketPassModal from '../components/TicketPassModal'
 
 const STEPS = [
-  { num: 1, label: 'Showtime' },
-  { num: 2, label: 'Choose Seats' },
-  { num: 3, label: 'Food & Drinks' },
-  { num: 4, label: 'Checkout' },
+  { num: 1, label: 'Showtime', shortLabel: 'Time' },
+  { num: 2, label: 'Choose Seats', shortLabel: 'Seats' },
+  { num: 3, label: 'Food & Drinks', shortLabel: 'F&B' },
+  { num: 4, label: 'Checkout', shortLabel: 'Pay' },
 ]
 
 const PAYMENT_METHODS = [
@@ -278,11 +278,11 @@ export default function BookingFlowPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3 py-5 pb-28 sm:px-6 sm:py-6 lg:px-8 lg:pb-10">
       {/* =================================================== */}
       {/* 4-STEP PROGRESS STEPPER                             */}
       {/* =================================================== */}
-      <div className="mb-8 flex items-center justify-center">
+      <div className="mb-6 flex items-center justify-center sm:mb-8">
         <div className="flex w-full max-w-2xl items-center justify-between">
           {STEPS.map((st, idx) => {
             const isDone = st.num < step
@@ -295,10 +295,10 @@ export default function BookingFlowPage() {
                   onClick={() => {
                     if (st.num >= 2 && st.num < step) setStep(st.num)
                   }}
-                  className="flex flex-col items-center gap-1.5 disabled:cursor-default cursor-pointer"
+                  className="flex flex-col items-center gap-1 disabled:cursor-default sm:gap-1.5 cursor-pointer"
                 >
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-full border font-mono text-xs font-bold transition ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-bold transition sm:h-8 sm:w-8 sm:text-xs ${
                       isDone
                         ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
                         : isActive
@@ -306,19 +306,20 @@ export default function BookingFlowPage() {
                         : 'border-white/15 bg-white/5 text-zinc-500'
                     }`}
                   >
-                    {isDone ? <Check className="h-4 w-4" /> : st.num}
+                    {isDone ? <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : st.num}
                   </span>
                   <span
-                    className={`text-[11px] font-semibold ${
+                    className={`whitespace-nowrap text-[10px] font-semibold sm:text-[11px] ${
                       isActive ? 'text-white' : isDone ? 'text-zinc-300' : 'text-zinc-500'
                     }`}
                   >
-                    {st.label}
+                    <span className="sm:hidden">{st.shortLabel}</span>
+                    <span className="hidden sm:inline">{st.label}</span>
                   </span>
                 </button>
                 {idx < STEPS.length - 1 && (
                   <div
-                    className={`mx-2 mb-5 h-0.5 flex-1 rounded-full ${
+                    className={`mx-1.5 mb-5 h-0.5 flex-1 rounded-full sm:mx-2 ${
                       st.num < step ? 'bg-[#E50914]' : 'bg-white/10'
                     }`}
                   />
@@ -330,14 +331,14 @@ export default function BookingFlowPage() {
       </div>
 
       {/* Main 2-Column Checkout Grid */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* =================================================== */}
         {/* LEFT PANEL: STEP CONTENT                            */}
         {/* =================================================== */}
         <div className="lg:col-span-8">
           {/* ---------------- STEP 2: SEAT MAP ---------------- */}
           {step === 2 && (
-            <div className="rounded-3xl border border-white/10 bg-[#101016] p-5 sm:p-7">
+            <div className="rounded-2xl border border-white/10 bg-[#101016] p-4 sm:rounded-3xl sm:p-7">
               {/* Top Controls Bar: Hold Timer + Zoom */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E50914]/35 bg-[#E50914]/12 px-3.5 py-1.5 font-mono text-xs font-bold text-[#ff5a62]">
@@ -369,26 +370,29 @@ export default function BookingFlowPage() {
               </div>
 
               {/* Curved Perspective Cinema Screen */}
-              <div className="mx-auto mt-8 max-w-xl text-center">
+              <div className="mx-auto mt-6 max-w-xl text-center sm:mt-8">
                 <div className="cinema-screen-arc mx-auto h-2 w-11/12 rounded-full" />
-                <p className="mt-3 font-display text-[11px] font-bold uppercase tracking-[0.45em] text-zinc-400">
+                <p className="mt-3 font-display text-[10px] font-bold uppercase tracking-[0.26em] text-zinc-400 sm:text-[11px] sm:tracking-[0.45em]">
                   {session.format} SCREEN — {session.hallName}
+                </p>
+                <p className="mt-1 text-[10px] text-zinc-500 sm:hidden">
+                  Swipe left or right to view all seats
                 </p>
               </div>
 
               {/* Interactive Seat Grid */}
-              <div className="mt-8 overflow-x-auto pb-4">
+              <div className="mt-6 overflow-x-auto pb-4 sm:mt-8">
                 <div
-                  className="mx-auto flex w-fit flex-col gap-2.5 transition-transform duration-200 origin-top"
+                  className="mx-auto flex w-fit flex-col gap-1.5 px-1 transition-transform duration-200 origin-top-left sm:gap-2.5 sm:origin-top"
                   style={{ transform: `scale(${zoom})` }}
                 >
                   {seatRows.map((row) => (
-                    <div key={row.rowLabel} className="flex items-center justify-center gap-2">
-                      <span className="w-5 text-center font-mono text-xs font-bold text-zinc-500">
+                    <div key={row.rowLabel} className="flex items-center justify-center gap-1.5 sm:gap-2">
+                      <span className="w-4 text-center font-mono text-[10px] font-bold text-zinc-500 sm:w-5 sm:text-xs">
                         {row.rowLabel}
                       </span>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1 sm:gap-1.5">
                         {row.seats.map((seat) => {
                           const isSelected = selectedSeats.some((s) => s.id === seat.id)
                           const tierClasses = seat.occupied
@@ -412,29 +416,29 @@ export default function BookingFlowPage() {
                                     ? `${seat.id} — Occupied`
                                     : `${seat.id} • ${seat.tierName} ($${seat.price.toFixed(2)})`
                                 }
-                                className={`flex items-center justify-center rounded-t-lg rounded-b-md border font-mono text-[10px] font-bold transition-all cursor-pointer ${
+                                className={`flex items-center justify-center rounded-t-md rounded-b-sm border font-mono text-[9px] font-bold transition-all sm:rounded-t-lg sm:rounded-b-md sm:text-[10px] cursor-pointer ${
                                   seat.tier === 'diamond'
-                                    ? 'h-10 w-10'
+                                    ? 'h-8 w-8 sm:h-10 sm:w-10'
                                     : seat.tier === 'sweetbox'
-                                    ? 'h-9 w-9'
-                                    : 'h-8 w-8'
+                                    ? 'h-7 w-7 sm:h-9 sm:w-9'
+                                    : 'h-6 w-6 sm:h-8 sm:w-8'
                                 } ${tierClasses}`}
                               >
                                 {isSelected ? (
-                                  <Check className="h-3.5 w-3.5 stroke-[3]" />
+                                  <Check className="h-3 w-3 stroke-[3] sm:h-3.5 sm:w-3.5" />
                                 ) : seat.occupied ? (
                                   '×'
                                 ) : (
                                   seat.number
                                 )}
                               </button>
-                              {seat.aisleAfter && <div className="w-4 sm:w-6" />}
+                              {seat.aisleAfter && <div className="w-2.5 sm:w-6" />}
                             </div>
                           )
                         })}
                       </div>
 
-                      <span className="w-5 text-center font-mono text-xs font-bold text-zinc-500">
+                      <span className="w-4 text-center font-mono text-[10px] font-bold text-zinc-500 sm:w-5 sm:text-xs">
                         {row.rowLabel}
                       </span>
                     </div>
@@ -612,7 +616,7 @@ export default function BookingFlowPage() {
               </div>
 
               {/* Promo Code Panel */}
-              <div className="rounded-3xl border border-white/10 bg-[#101016] p-6">
+              <div className="rounded-2xl border border-white/10 bg-[#101016] p-4 sm:rounded-3xl sm:p-6">
                 <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-white">
                   <Tag className="h-4 w-4 text-[#D4AF37]" /> 2. Promo Code
                 </h2>
@@ -620,13 +624,13 @@ export default function BookingFlowPage() {
                   <input
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
-                    placeholder="Enter code (e.g. LEGEND10, ABAPAY15, DIAMOND20)"
-                    className="flex-1 rounded-xl border border-white/10 bg-[#0A0A0E] px-4 py-2.5 font-mono text-xs uppercase text-white placeholder-zinc-500 focus:border-[#E50914] focus:outline-none"
+                    placeholder="Enter promo code..."
+                    className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#0A0A0E] px-3.5 py-2.5 font-mono text-xs uppercase text-white placeholder-zinc-500 focus:border-[#E50914] focus:outline-none sm:px-4"
                   />
                   <button
                     type="button"
                     onClick={() => handleApplyPromo()}
-                    className="rounded-xl bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#E50914] cursor-pointer"
+                    className="shrink-0 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#E50914] sm:px-5 cursor-pointer"
                   >
                     Apply
                   </button>
@@ -812,6 +816,64 @@ export default function BookingFlowPage() {
                 </button>
               )}
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Checkout Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-[#0B0B10]/95 px-4 py-3 shadow-[0_-12px_36px_rgba(0,0,0,0.85)] backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              {selectedSeats.length > 0
+                ? `${selectedSeats.length} seat${selectedSeats.length > 1 ? 's' : ''}: ${selectedSeats.map((s) => s.id).join(', ')}`
+                : 'Select seats above'}
+            </p>
+            <p className="font-mono text-lg font-black leading-tight text-white">
+              ${grandTotal.toFixed(2)}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            {step > 2 && (
+              <button
+                type="button"
+                onClick={() => setStep((s) => s - 1)}
+                className="rounded-xl border border-white/12 bg-white/5 px-3 py-2.5 text-xs font-bold text-zinc-200 cursor-pointer"
+              >
+                Back
+              </button>
+            )}
+            {step === 2 && (
+              <button
+                type="button"
+                disabled={selectedSeats.length === 0}
+                onClick={() => setStep(3)}
+                className="rounded-xl bg-[#E50914] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg disabled:opacity-40 cursor-pointer"
+              >
+                {selectedSeats.length === 0 ? 'Pick Seat' : 'Next: F&B'}
+              </button>
+            )}
+            {step === 3 && (
+              <button
+                type="button"
+                onClick={() => setStep(4)}
+                className="rounded-xl bg-[#E50914] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg cursor-pointer"
+              >
+                Checkout
+              </button>
+            )}
+            {step === 4 && (
+              <button
+                type="button"
+                disabled={isProcessing}
+                onClick={handleConfirmPayment}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#E50914] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg disabled:opacity-60 cursor-pointer"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {isProcessing ? 'Paying...' : `Pay $${grandTotal.toFixed(2)}`}
+              </button>
+            )}
           </div>
         </div>
       </div>

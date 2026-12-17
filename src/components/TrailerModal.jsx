@@ -90,14 +90,14 @@ export default function TrailerModal() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/40" />
 
           {/* Dynamic Theatrical Title Card / Storyboard Caption */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-[#F0D57A]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-4 pb-12 text-center sm:px-8 sm:pb-0">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-[#F0D57A] sm:text-[11px] sm:tracking-[0.35em]">
               LEGEND CINEMA THEATRICAL PREVIEW
             </p>
-            <h2 className="mt-3 font-display text-2xl font-black uppercase tracking-[0.14em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)] sm:text-4xl">
+            <h2 className="mt-2 font-display text-lg font-black uppercase tracking-[0.1em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)] sm:mt-3 sm:text-4xl sm:tracking-[0.14em]">
               {activeCaption}
             </h2>
-            <p className="mt-3 max-w-xl text-xs text-zinc-300 sm:text-sm">
+            <p className="mt-2 hidden max-w-xl text-xs text-zinc-300 sm:mt-3 sm:block sm:text-sm">
               {trailerMovie.tagline}
             </p>
 
@@ -120,7 +120,7 @@ export default function TrailerModal() {
           </div>
 
           {/* Player Controls Overlay */}
-          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/80 to-transparent px-5 pb-4 pt-10">
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/80 to-transparent px-3 pb-3 pt-8 sm:px-5 sm:pb-4 sm:pt-10">
             {/* Scrubber */}
             <div
               onClick={(e) => {
@@ -128,7 +128,7 @@ export default function TrailerModal() {
                 const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100))
                 setProgress(pct)
               }}
-              className="group relative mb-3 h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-white/20"
+              className="group relative mb-2.5 h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-white/20 sm:mb-3"
             >
               <div
                 className="h-full rounded-full bg-[#E50914] transition-all duration-100"
@@ -136,8 +136,8 @@ export default function TrailerModal() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-2 sm:gap-4">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button
                   onClick={() => {
                     if (progress >= 100) setProgress(0)
@@ -153,7 +153,7 @@ export default function TrailerModal() {
                 >
                   {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                 </button>
-                <span className="font-mono text-xs text-zinc-300">
+                <span className="font-mono text-[11px] text-zinc-300 sm:text-xs">
                   {formatTime(elapsedSec)} / 1:48
                 </span>
               </div>
@@ -164,10 +164,11 @@ export default function TrailerModal() {
                   setTrailerMovie(null)
                   navigate(`/movie/${id}`)
                 }}
-                className="flex items-center gap-2 rounded-full bg-[#E50914] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_20px_rgba(229,9,20,0.45)] transition hover:bg-[#ff1e29] cursor-pointer"
+                className="flex items-center gap-1.5 rounded-full bg-[#E50914] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_6px_20px_rgba(229,9,20,0.45)] transition hover:bg-[#ff1e29] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs cursor-pointer"
               >
                 <Ticket className="h-3.5 w-3.5" />
-                Book This Movie
+                <span className="sm:hidden">Book</span>
+                <span className="hidden sm:inline">Book This Movie</span>
               </button>
             </div>
           </div>

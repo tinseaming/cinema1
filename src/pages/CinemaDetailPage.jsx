@@ -36,27 +36,31 @@ export default function CinemaDetailPage() {
 
       {/* Branch Hero Card */}
       <div className="relative mt-4 overflow-hidden rounded-3xl border border-white/10 bg-[#101015]">
-        <div className="relative h-64 sm:h-72">
-          <img src={cinema.image} alt={cinema.name} className="h-full w-full object-cover opacity-50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-[#101015]/60 to-black/25" />
-          <div className="absolute bottom-6 left-6 right-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="relative flex min-h-[240px] flex-col justify-end p-5 pt-16 sm:min-h-[280px] sm:p-7">
+          <img
+            src={cinema.image}
+            alt={cinema.name}
+            className="absolute inset-0 h-full w-full object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-[#101015]/65 to-black/25" />
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#F0D57A]">
                 <Sparkles className="h-3 w-3" /> {cinema.tier} • {cinema.hallsCount} Halls
               </span>
-              <h1 className="mt-2 font-display text-3xl font-black text-white sm:text-4xl">
+              <h1 className="mt-2 font-display text-2xl font-black text-white sm:text-4xl">
                 {cinema.name}
               </h1>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-zinc-300 sm:text-sm">
-                <MapPin className="h-4 w-4 shrink-0 text-[#E50914]" />
-                {cinema.address}
+              <p className="mt-1.5 flex items-start gap-1.5 text-xs text-zinc-300 sm:text-sm">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E50914]" />
+                <span>{cinema.address}</span>
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {cinema.experiences.map((exp) => (
                 <span
                   key={exp}
-                  className="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md"
+                  className="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md sm:text-[11px]"
                 >
                   {exp}
                 </span>
@@ -116,17 +120,31 @@ export default function CinemaDetailPage() {
             {playingMovies.map(({ movie, formatGroups }) => (
               <div
                 key={movie.id}
-                className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-[#101015] p-5 sm:flex-row"
+                className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#101015] p-4 sm:flex-row sm:gap-5 sm:rounded-3xl sm:p-5"
               >
-                <Link to={`/movie/${movie.id}`} className="shrink-0">
+                <Link to={`/movie/${movie.id}`} className="flex items-center gap-3.5 shrink-0 sm:block">
                   <img
                     src={movie.poster}
                     alt={movie.title}
-                    className="h-44 w-32 rounded-2xl object-cover shadow-lg transition hover:opacity-90"
+                    className="h-28 w-20 rounded-xl object-cover shadow-lg transition hover:opacity-90 sm:h-44 sm:w-32 sm:rounded-2xl"
                   />
+                  <div className="min-w-0 flex-1 sm:hidden">
+                    <h3 className="font-display text-lg font-extrabold text-white">
+                      {movie.title}
+                    </h3>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                      <span className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-200">
+                        {movie.rating}
+                      </span>
+                      <span className="flex items-center gap-1 text-xs font-semibold text-amber-300">
+                        <Star className="h-3 w-3 fill-amber-300" /> {movie.score}
+                      </span>
+                      <span className="text-xs text-zinc-400">• {movie.duration}</span>
+                    </div>
+                  </div>
                 </Link>
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="hidden flex-wrap items-center gap-2 sm:flex">
                     <Link
                       to={`/movie/${movie.id}`}
                       className="font-display text-xl font-extrabold text-white hover:text-[#ff3b45]"
@@ -159,12 +177,12 @@ export default function CinemaDetailPage() {
                             From ${fg.meta.price.toFixed(2)}
                           </span>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                           {fg.sessions.map((s) => (
                             <button
                               key={s.sessionId}
                               onClick={() => navigate(`/book/${encodeURIComponent(s.sessionId)}`)}
-                              className="group flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-xs font-bold text-white transition hover:border-[#E50914] hover:bg-[#E50914] cursor-pointer"
+                              className="group flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2 font-mono text-xs font-bold text-white transition hover:border-[#E50914] hover:bg-[#E50914] sm:justify-start sm:px-4 cursor-pointer"
                             >
                               <span
                                 className={`h-1.5 w-1.5 rounded-full ${

@@ -261,7 +261,7 @@ export default function MovieDetailPage() {
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <div className="flex items-center gap-3 text-[11px] text-zinc-400">
                       <span className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-emerald-400" /> Plenty
@@ -274,7 +274,7 @@ export default function MovieDetailPage() {
                     <select
                       value={branchFilter}
                       onChange={(e) => setBranchFilter(e.target.value)}
-                      className="rounded-xl border border-white/12 bg-[#101015] px-4 py-2.5 text-xs font-bold text-white focus:border-[#E50914] focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#101015] px-4 py-2.5 text-xs font-bold text-white focus:border-[#E50914] focus:outline-none sm:w-auto"
                     >
                       <option value="ALL">All Locations ({cinemas.length})</option>
                       {cinemas.map((c) => (
@@ -298,39 +298,41 @@ export default function MovieDetailPage() {
                         <button
                           type="button"
                           onClick={() => toggleCinema(cinema.code)}
-                          className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-white/[0.02] cursor-pointer"
+                          className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-white/[0.02] sm:gap-4 sm:px-6 sm:py-4 cursor-pointer"
                         >
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E50914]/35 bg-[#E50914]/10 text-[#E50914]">
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E50914]/35 bg-[#E50914]/10 text-[#E50914] sm:h-10 sm:w-10">
                               <MapPin className="h-4 w-4" />
                             </div>
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <h3 className="font-display text-lg font-extrabold text-white">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <h3 className="font-display text-base font-extrabold text-white sm:text-lg">
                                   {cinema.name}
                                 </h3>
                                 <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-zinc-400">
                                   {cinema.tier}
                                 </span>
                               </div>
-                              <p className="text-xs text-zinc-400">{cinema.address}</p>
+                              <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
+                                {cinema.address}
+                              </p>
                             </div>
                           </div>
                           <ChevronDown
-                            className={`h-5 w-5 text-zinc-400 transition-transform ${
+                            className={`h-5 w-5 shrink-0 text-zinc-400 transition-transform ${
                               isCollapsed ? '' : 'rotate-180'
                             }`}
                           />
                         </button>
 
                         {!isCollapsed && (
-                          <div className="space-y-5 border-t border-white/8 px-6 py-5">
+                          <div className="space-y-4 border-t border-white/8 px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5">
                             {formatGroups.map((fg) => (
                               <div
                                 key={fg.format}
-                                className="flex flex-col gap-3 border-b border-white/6 pb-5 last:border-none last:pb-0 md:flex-row md:items-center md:justify-between"
+                                className="flex flex-col gap-3 border-b border-white/6 pb-4 last:border-none last:pb-0 sm:pb-5 md:flex-row md:items-center md:justify-between"
                               >
-                                <div className="min-w-[210px]">
+                                <div className="md:min-w-[210px]">
                                   <div className="flex items-center gap-2">
                                     <span
                                       className={`rounded-md border px-2.5 py-0.5 text-[11px] font-extrabold tracking-wider ${fg.meta.badgeStyle}`}
@@ -350,16 +352,16 @@ export default function MovieDetailPage() {
                                   </p>
                                 </div>
 
-                                <div className="flex flex-1 flex-wrap gap-2.5">
+                                <div className="grid flex-1 grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                                   {fg.sessions.map((session) => (
                                     <button
                                       key={session.sessionId}
                                       onClick={() => setPendingSession(session)}
-                                      className="group flex flex-col items-start rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-[#E50914] hover:bg-[#E50914] cursor-pointer"
+                                      className="group flex flex-col items-start rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-[#E50914] hover:bg-[#E50914] sm:px-4 cursor-pointer"
                                     >
-                                      <span className="flex items-center gap-2 font-mono text-sm font-bold text-white">
+                                      <span className="flex items-center gap-1.5 font-mono text-xs font-bold text-white sm:gap-2 sm:text-sm">
                                         <span
-                                          className={`h-1.5 w-1.5 rounded-full ${
+                                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                                             session.availability === 'filling'
                                               ? 'bg-amber-400 group-hover:bg-white'
                                               : 'bg-emerald-400 group-hover:bg-white'
@@ -367,7 +369,7 @@ export default function MovieDetailPage() {
                                         />
                                         {session.time}
                                       </span>
-                                      <span className="mt-0.5 text-[10px] text-zinc-400 group-hover:text-white/85">
+                                      <span className="mt-0.5 truncate w-full text-[10px] text-zinc-400 group-hover:text-white/85">
                                         {session.hallName}
                                       </span>
                                     </button>

@@ -87,7 +87,7 @@ export default function AuthModal() {
       onClick={() => setAuthModalOpen(false)}
     >
       <div
-        className="relative grid w-full max-w-3xl overflow-hidden rounded-3xl border border-white/12 bg-[#101015] shadow-[0_32px_90px_rgba(0,0,0,0.9)] md:grid-cols-12 animate-fade-up"
+        className="relative grid max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/12 bg-[#101015] shadow-[0_32px_90px_rgba(0,0,0,0.9)] md:grid-cols-12 animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left Visual Perks Panel */}

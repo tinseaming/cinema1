@@ -266,8 +266,8 @@ export default function AdminSecurityTab({ onNotify }) {
               <p className="text-xs font-bold text-white">
                 1. Add this Base32 Secret Key to your Authenticator App
               </p>
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A0A0E] px-3.5 py-2.5">
-                <code className="font-mono text-xs font-bold tracking-widest text-[#F0D57A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A0A0E] px-3.5 py-2.5">
+                <code className="break-all font-mono text-xs font-bold tracking-widest text-[#F0D57A]">
                   {setupSecret}
                 </code>
                 <button
@@ -288,7 +288,7 @@ export default function AdminSecurityTab({ onNotify }) {
               </p>
 
               {/* Live local TOTP preview for testing */}
-              <div className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs">
                 <span className="text-emerald-200">
                   Live Authenticator Verification Preview:
                 </span>
@@ -448,7 +448,7 @@ export default function AdminSecurityTab({ onNotify }) {
 
         {/* Filters */}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <div className="relative min-w-[200px] flex-1 max-w-xs">
+          <div className="relative w-full sm:min-w-[200px] sm:flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
             <input
               value={logSearch}
@@ -475,7 +475,7 @@ export default function AdminSecurityTab({ onNotify }) {
         </div>
 
         {/* Log Table */}
-        <div className="mt-4 max-h-[380px] overflow-y-auto rounded-xl border border-white/8">
+        <div className="mt-4 max-h-[380px] overflow-x-auto overflow-y-auto rounded-xl border border-white/8">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-[#14141A] text-[10px] font-bold uppercase tracking-wider text-zinc-400">
               <tr>

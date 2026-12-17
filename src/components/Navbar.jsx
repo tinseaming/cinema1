@@ -106,9 +106,9 @@ export default function Navbar() {
     >
       {/* Top Tier */}
       <div className="border-b border-white/7">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-8">
           {/* Left: Search trigger */}
-          <div className="flex flex-1 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3">
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 md:hidden cursor-pointer"
@@ -117,9 +117,19 @@ export default function Navbar() {
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
 
+            {/* Mobile: icon-only search */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="group flex w-full max-w-[260px] items-center justify-between gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-left text-xs text-zinc-400 transition hover:border-white/20 hover:bg-white/[0.07] hover:text-zinc-200 cursor-pointer"
+              aria-label="Search"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 sm:hidden cursor-pointer"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+
+            {/* Tablet & desktop: full search bar */}
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="group hidden w-full max-w-[260px] items-center justify-between gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-left text-xs text-zinc-400 transition hover:border-white/20 hover:bg-white/[0.07] hover:text-zinc-200 sm:flex cursor-pointer"
             >
               <span className="flex items-center gap-2 truncate">
                 <Search className="h-3.5 w-3.5 text-zinc-400 transition group-hover:text-[#E50914]" />
@@ -139,11 +149,11 @@ export default function Navbar() {
           </Link>
 
           {/* Right: Admin, Ticket, Auth, Language */}
-          <div className="flex flex-1 items-center justify-end gap-2 sm:gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2.5">
             <Link
               to="/admin"
               title="Admin Console"
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition ${
+              className={`hidden items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition md:flex ${
                 isAdmin
                   ? 'border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#F0D57A] hover:bg-[#D4AF37]/25'
                   : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25 hover:text-white'
@@ -155,7 +165,8 @@ export default function Navbar() {
 
             <Link
               to="/tickets"
-              className="relative flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-zinc-100 transition hover:border-[#E50914]/50 hover:bg-[#E50914]/15"
+              aria-label="My Tickets"
+              className="relative flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-2.5 text-xs font-semibold text-zinc-100 transition hover:border-[#E50914]/50 hover:bg-[#E50914]/15 sm:px-3.5"
             >
               <Ticket className="h-3.5 w-3.5 text-[#E50914]" />
               <span className="hidden sm:inline">{language === 'KH' ? 'សំបុត្រ' : 'Tickets'}</span>
@@ -167,7 +178,7 @@ export default function Navbar() {
             </Link>
 
             {user ? (
-              <div className="flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 py-1 pl-2.5 pr-1.5">
+              <div className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 py-1 pl-2.5 pr-1.5">
                 <Crown className="h-3.5 w-3.5 text-[#D4AF37]" />
                 <span className="hidden max-w-[100px] truncate text-xs font-semibold text-[#F0D57A] lg:inline">
                   {user.name}
@@ -183,7 +194,8 @@ export default function Navbar() {
             ) : (
               <button
                 onClick={() => setAuthModalOpen(true)}
-                className="flex items-center gap-1.5 rounded-full bg-[#E50914] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(229,9,20,0.35)] transition hover:bg-[#ff1e29] cursor-pointer"
+                aria-label="Join Club"
+                className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#E50914] px-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(229,9,20,0.35)] transition hover:bg-[#ff1e29] sm:px-3.5 cursor-pointer"
               >
                 <User className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">
@@ -194,7 +206,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setLanguage(language === 'EN' ? 'KH' : 'EN')}
-              className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-white/25 cursor-pointer"
+              className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-white/25 md:flex cursor-pointer"
               title="Switch Language"
             >
               <Globe className="h-3.5 w-3.5 text-zinc-400" />
@@ -339,6 +351,36 @@ export default function Navbar() {
               )
             })}
           </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/8 pt-3">
+            <Link
+              to="/tickets"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 rounded-xl bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-zinc-300"
+            >
+              <Ticket className="h-4 w-4 text-[#E50914]" />
+              My Tickets
+            </Link>
+            <Link
+              to="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3.5 py-2.5 text-xs font-semibold text-[#F0D57A]"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              {isAdmin ? 'Admin Panel' : 'Admin'}
+            </Link>
+            <button
+              onClick={() => setLanguage(language === 'EN' ? 'KH' : 'EN')}
+              className="col-span-2 flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-zinc-300 cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Globe className="h-4 w-4 text-zinc-400" />
+                Language
+              </span>
+              <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white">
+                {language === 'EN' ? 'English' : 'ខ្មែរ'}
+              </span>
+            </button>
+          </div>
           <div className="mt-3 border-t border-white/8 pt-3">
             <label className="mb-1.5 block text-[11px] font-medium text-zinc-400">
               Preferred Cinema
@@ -364,16 +406,16 @@ export default function Navbar() {
 
 export function BrandLogo() {
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#E50914]/50 bg-gradient-to-br from-[#1A080A] to-[#0B0B0F] shadow-[0_0_24px_rgba(229,9,20,0.28)]">
-        <span className="font-display text-lg font-black tracking-tight text-[#E50914]">L</span>
+    <div className="flex items-center gap-2 sm:gap-2.5">
+      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E50914]/50 bg-gradient-to-br from-[#1A080A] to-[#0B0B0F] shadow-[0_0_24px_rgba(229,9,20,0.28)] sm:h-9 sm:w-9">
+        <span className="font-display text-base font-black tracking-tight text-[#E50914] sm:text-lg">L</span>
         <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
       </div>
       <div className="flex flex-col leading-none">
-        <span className="font-display text-base font-extrabold tracking-[0.2em] text-white sm:text-lg">
+        <span className="font-display text-xs font-extrabold tracking-[0.16em] text-white sm:text-lg sm:tracking-[0.2em]">
           LEGEND
         </span>
-        <span className="text-[9px] font-semibold tracking-[0.34em] text-[#D4AF37]">
+        <span className="text-[8px] font-semibold tracking-[0.28em] text-[#D4AF37] sm:text-[9px] sm:tracking-[0.34em]">
           CINEMA
         </span>
       </div>

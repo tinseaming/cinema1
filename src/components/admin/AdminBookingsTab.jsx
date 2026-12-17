@@ -76,8 +76,8 @@ export default function AdminBookingsTab({ onNotify }) {
     <div className="space-y-5">
       {/* Toolbar */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#101015] p-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 flex-wrap items-center gap-3">
-          <div className="relative min-w-[220px] flex-1 max-w-sm">
+        <div className="flex flex-1 flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="relative w-full sm:min-w-[220px] sm:flex-1 sm:max-w-sm">
             <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
               value={search}
@@ -128,8 +128,125 @@ export default function AdminBookingsTab({ onNotify }) {
         </button>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101015]">
+      {/* Mobile Card List */}
+      <div className="space-y-3 md:hidden">
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl border border-white/10 bg-[#101015] p-8 text-center text-xs text-zinc-500">
+            No bookings match the current filter.
+          </div>
+        ) : (
+          filtered.map((b) => {
+            const isFnb = b.type === 'fnb'
+            return (
+              <div
+                key={b.bookingCode}
+                className="rounded-2xl border border-white/10 bg-[#101015] p-4 space-y-3"
+              >
+                <div className="flex items-start gap-3">
+                  <img
+                    src={b.poster || '/images/fnb-combo.jpg'}
+                    alt={b.title}
+                    className="h-14 w-10 shrink-0 rounded-lg border border-white/10 object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-bold text-zinc-400">
+                        #{b.bookingCode}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                          b.status === 'completed'
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : b.status === 'cancelled'
+                            ? 'bg-zinc-700/40 text-zinc-400'
+                            : 'bg-sky-500/20 text-sky-300'
+                        }`}
+                      >
+                        {b.status === 'completed' ? 'Checked In' : b.status}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate font-display text-sm font-extrabold text-white">
+                      {b.title}
+                    </p>
+                    <p className="text-[11px] text-zinc-400">
+                      {b.guestName || 'Guest'} • {b.cinemaName}
+                    </p>
+                    <p className="text-[11px] text-zinc-500">
+                      {b.dateLabel}
+                      {b.time ? ` • ${b.time}` : ''} • {isFnb ? 'F&B' : b.format}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/8 pt-3">
+                  <span className="font-mono text-base font-extrabold text-white">
+                    ${Number(b.total || 0).toFixed(2)}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => setActiveTicket(b)}
+                      title="View QR Pass"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300 cursor-pointer"
+                    >
+                      <QrCode className="h-3.5 w-3.5" />
+                    </button>
+                    {b.status === 'upcoming' && (
+                      <button
+                        onClick={() => {
+                          updateTicketStatus(b.bookingCode, 'completed')
+                          onNotify?.(`Checked in #${b.bookingCode}`)
+                        }}
+                        title="Check In"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300 cursor-pointer"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    {b.status === 'upcoming' ? (
+                      <button
+                        onClick={() => {
+                          updateTicketStatus(b.bookingCode, 'cancelled')
+                          onNotify?.(`Cancelled #${b.bookingCode}`)
+                        }}
+                        title="Cancel"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/15 text-amber-300 cursor-pointer"
+                      >
+                        <XCircle className="h-3.5 w-3.5" />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          updateTicketStatus(b.bookingCode, 'upcoming')
+                          onNotify?.(`Restored #${b.bookingCode}`)
+                        }}
+                        title="Restore"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/15 text-sky-300 cursor-pointer"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        if (window.confirm(`Permanently delete booking #${b.bookingCode}?`)) {
+                          deleteTicket(b.bookingCode)
+                          onNotify?.(`Deleted booking #${b.bookingCode}`)
+                        }
+                      }}
+                      title="Delete"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-500/20 bg-red-500/10 text-red-300 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )
+          })
+        )}
+      </div>
+
+      {/* Desktop Table */}
+      <div className="hidden overflow-hidden rounded-2xl border border-white/10 bg-[#101015] md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>

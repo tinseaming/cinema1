@@ -118,28 +118,28 @@ export default function HomePage() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative h-[500px] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0B0F] shadow-[0_30px_90px_rgba(0,0,0,0.85)] sm:h-[560px] lg:h-[620px]">
+        <div className="relative flex min-h-[460px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-[#0B0B0F] shadow-[0_30px_90px_rgba(0,0,0,0.85)] sm:min-h-[540px] sm:rounded-[28px] lg:h-[620px] lg:justify-center">
           {/* Active Slide Background */}
           <img
             key={activeSlide.id}
             src={activeSlide.image}
             alt={activeSlide.title}
-            className="h-full w-full object-cover object-center animate-ken-burns"
+            className="absolute inset-0 h-full w-full object-cover object-center animate-ken-burns"
           />
 
           {/* Layered Cinema Vignettes for Crisp Typography Readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/72 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/35 to-black/35" />
 
           {/* Slide Content */}
           <div
             key={`${activeSlide.id}-content`}
-            className="absolute inset-0 flex flex-col justify-end p-6 pb-16 sm:justify-center sm:p-12 lg:p-16 animate-fade-up"
+            className="relative z-10 flex flex-col justify-end p-5 pb-14 pt-20 sm:p-12 sm:pb-16 lg:p-16 animate-fade-up"
           >
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E50914]/45 bg-[#E50914]/18 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#ff545d] backdrop-blur-md">
-                  <Sparkles className="h-3 w-3" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E50914]/45 bg-[#E50914]/18 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#ff545d] backdrop-blur-md sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
+                  <Sparkles className="h-3 w-3 shrink-0" />
                   {activeSlide.eyebrow}
                 </span>
                 <span className="flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-300 backdrop-blur-md">
@@ -147,20 +147,20 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-4xl font-black uppercase leading-[0.98] tracking-tight text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.7)] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-3 font-display text-3xl font-black uppercase leading-[1.02] tracking-tight text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.7)] sm:mt-4 sm:text-6xl lg:text-7xl">
                 {activeSlide.title}
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+              <p className="mt-3 max-w-xl text-xs leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
                 {activeSlide.subtitle}
               </p>
 
               {/* Format & Meta Strip */}
-              <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-zinc-300">
-                <span className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 font-mono font-bold text-white">
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-zinc-300 sm:mt-5 sm:gap-2">
+                <span className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                   {activeSlide.rating}
                 </span>
-                <span className="flex items-center gap-1 text-zinc-300">
+                <span className="flex items-center gap-1 text-xs text-zinc-300">
                   <Clock className="h-3.5 w-3.5 text-zinc-400" />
                   {activeSlide.duration}
                 </span>
@@ -168,7 +168,7 @@ export default function HomePage() {
                 {activeSlide.badges.map((badge) => (
                   <span
                     key={badge}
-                    className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold tracking-wider ${
+                    className={`rounded-md border px-2 py-0.5 text-[9px] font-extrabold tracking-wider sm:text-[10px] ${
                       badge.includes('DIAMOND')
                         ? 'border-[#D4AF37]/40 bg-[#D4AF37]/15 text-[#F0D57A]'
                         : 'border-white/15 bg-black/50 text-zinc-200'
@@ -180,10 +180,10 @@ export default function HomePage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
                 <Link
                   to={`/movie/${activeSlide.movieId}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E50914] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(229,9,20,0.5)] transition hover:scale-[1.02] hover:bg-[#ff1e29]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#E50914] px-5 py-3 text-xs font-bold text-white shadow-[0_10px_30px_rgba(229,9,20,0.5)] transition hover:scale-[1.02] hover:bg-[#ff1e29] sm:flex-none sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   <Ticket className="h-4 w-4" />
                   Book Tickets
@@ -192,7 +192,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setTrailerMovie(activeSlideMovie)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-white/35 hover:bg-white/18 cursor-pointer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:border-white/35 hover:bg-white/18 sm:flex-none sm:px-6 sm:py-3.5 sm:text-sm cursor-pointer"
                   >
                     <Play className="h-4 w-4 fill-current" />
                     Watch Trailer
@@ -203,7 +203,7 @@ export default function HomePage() {
           </div>
 
           {/* Slide Navigation Controls */}
-          <div className="absolute bottom-6 left-6 right-6 z-20 flex items-center justify-between sm:left-12 sm:right-12 lg:left-16 lg:right-16">
+          <div className="absolute bottom-4 left-5 right-5 z-20 flex items-center justify-between sm:bottom-6 sm:left-12 sm:right-12 lg:left-16 lg:right-16">
             {/* Progress Dots */}
             <div className="flex items-center gap-2">
               {HERO_SLIDES.map((s, idx) => (
@@ -250,7 +250,7 @@ export default function HomePage() {
         {/* ======================================================= */}
         {/* 2. FLOATING QUICK-BOOKING BAR                           */}
         {/* ======================================================= */}
-        <div className="relative z-20 mx-auto -mt-8 max-w-6xl px-2 sm:px-6">
+        <div className="relative z-20 mx-auto mt-3 max-w-6xl px-0 sm:-mt-8 sm:px-6">
           <div className="glass-panel rounded-2xl p-3.5 shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
               {/* Cinema */}
@@ -347,7 +347,7 @@ export default function HomePage() {
       {/* ======================================================= */}
       {/* 3. NOW SHOWING / COMING SOON MOVIE CATALOG              */}
       {/* ======================================================= */}
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-10 max-w-7xl px-4 sm:mt-16 sm:px-6 lg:px-8">
         {/* Header Row: Tabs + Format Pills */}
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="flex items-center gap-6 border-b border-white/8 pb-3 md:border-none md:pb-0">
@@ -428,7 +428,7 @@ export default function HomePage() {
                 <button
                   key={m}
                   onClick={() => setSelectedMonth(m)}
-                  className={`rounded-xl border px-5 py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`shrink-0 rounded-xl border px-4 py-2 text-xs font-bold transition cursor-pointer sm:px-5 ${
                     selectedMonth === m
                       ? 'border-[#E50914] bg-[#E50914]/15 text-white'
                       : 'border-white/8 bg-[#101015] text-zinc-400 hover:border-white/20 hover:text-white'

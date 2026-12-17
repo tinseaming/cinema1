@@ -207,7 +207,7 @@ export default function AdminMoviesTab({ onNotify }) {
             />
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {[
               { id: 'all', label: `All (${movies.length})` },
               {
@@ -259,12 +259,12 @@ export default function AdminMoviesTab({ onNotify }) {
             return (
               <div
                 key={movie.id}
-                className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#101015] p-4 transition hover:border-white/20 sm:flex-row"
+                className="flex gap-3.5 rounded-2xl border border-white/10 bg-[#101015] p-3.5 transition hover:border-white/20 sm:gap-4 sm:p-4"
               >
                 <img
                   src={movie.poster}
                   alt={movie.title}
-                  className="h-40 w-28 shrink-0 rounded-xl object-cover border border-white/10"
+                  className="h-32 w-20 shrink-0 rounded-xl border border-white/10 object-cover sm:h-40 sm:w-28"
                 />
 
                 <div className="flex min-w-0 flex-1 flex-col justify-between">

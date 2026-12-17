@@ -225,7 +225,7 @@ export default function AdminPage() {
   )
 
   return (
-    <div className="flex min-h-screen bg-[#070709] text-zinc-100">
+    <div className="flex min-h-screen overflow-x-clip bg-[#070709] text-zinc-100">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-white/8 bg-[#0B0B0F] lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{renderSidebarContent()}</div>
@@ -249,17 +249,17 @@ export default function AdminPage() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/8 bg-[#070709]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-white/8 bg-[#070709]/92 px-3 backdrop-blur-xl sm:h-16 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 lg:hidden cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 lg:hidden cursor-pointer"
               aria-label="Open sidebar"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div>
-              <h1 className="font-display text-lg font-extrabold text-white sm:text-xl">
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-base font-extrabold text-white sm:text-xl">
                 {currentTabMeta.label}
               </h1>
               <p className="hidden text-[11px] text-zinc-400 sm:block">
@@ -268,7 +268,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               to="/"
               className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-white/25 hover:text-white sm:inline-flex"
@@ -278,9 +278,9 @@ export default function AdminPage() {
             <button
               onClick={() => setActiveTab('security')}
               title="Session auto-lock countdown"
-              className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500/20 cursor-pointer"
+              className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-300 transition hover:bg-emerald-500/20 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px] cursor-pointer"
             >
-              <ShieldCheck className="h-3.5 w-3.5" />
+              <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span>
                 {admin2fa.enabled ? '2FA' : 'HMAC'} • {sessionMins}:{sessionSecs}
               </span>

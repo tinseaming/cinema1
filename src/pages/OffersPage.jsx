@@ -21,7 +21,7 @@ export default function OffersPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Hero Membership Banner */}
-      <div className="glass-gold relative overflow-hidden rounded-3xl p-8 sm:p-12">
+      <div className="glass-gold relative overflow-hidden rounded-3xl p-6 sm:p-12">
         <div className="relative z-10 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#F0D57A]">
             <Crown className="h-3.5 w-3.5" />
